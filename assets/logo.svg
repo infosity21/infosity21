@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120" role="img" aria-label="Balaji Complex Logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5c88b"/>
+      <stop offset="100%" stop-color="#b18942"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="120" fill="#1f2b3a" rx="12"/>
+  <text x="24" y="50" fill="url(#g)" font-size="34" font-weight="700" font-family="Segoe UI, Arial, sans-serif">BALAJI COMPLEX</text>
+  <text x="24" y="84" fill="#d3d9e2" font-size="24" font-family="Segoe UI, Arial, sans-serif">BUILD YOUR BUSINESS HERE</text>
+</svg>
