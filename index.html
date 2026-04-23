@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Construction Site Expense Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Construction Site Expense Manager</h1>
+      <p>Track where money goes, what materials you bought, and how materials were used.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Project Details</h2>
+        <div class="grid two">
+          <label>
+            Project Name
+            <input id="projectName" type="text" placeholder="Example: House Build - Plot 12" />
+          </label>
+          <label>
+            Site Location
+            <input id="projectLocation" type="text" placeholder="Example: Dallas, TX" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Add Expense</h2>
+        <div class="grid four">
+          <label>
+            Date
+            <input id="expenseDate" type="date" />
+          </label>
+          <label>
+            Category
+            <input id="expenseCategory" type="text" placeholder="Labor, Transport, Machinery..." />
+          </label>
+          <label>
+            Description
+            <input id="expenseDescription" type="text" placeholder="Daily worker payment" />
+          </label>
+          <label>
+            Amount
+            <input id="expenseAmount" type="number" min="0" step="0.01" placeholder="0.00" />
+          </label>
+        </div>
+        <button id="addExpenseBtn">Add Expense</button>
+      </section>
+
+      <section class="card">
+        <h2>Add Material Purchase / Usage</h2>
+        <div class="grid five">
+          <label>
+            Date
+            <input id="materialDate" type="date" />
+          </label>
+          <label>
+            Material Name
+            <input id="materialName" type="text" placeholder="Cement, Steel, Sand..." />
+          </label>
+          <label>
+            Purchased Qty
+            <input id="materialPurchased" type="number" min="0" step="0.01" placeholder="0" />
+          </label>
+          <label>
+            Used Qty
+            <input id="materialUsed" type="number" min="0" step="0.01" placeholder="0" />
+          </label>
+          <label>
+            Unit
+            <input id="materialUnit" type="text" placeholder="bags, kg, tons" />
+          </label>
+        </div>
+        <button id="addMaterialBtn">Add Material Entry</button>
+      </section>
+
+      <section class="card">
+        <h2>Expense Ledger</h2>
+        <div class="table-wrap">
+          <table id="expenseTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Material Ledger</h2>
+        <div class="table-wrap">
+          <table id="materialTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Material</th>
+                <th>Purchased</th>
+                <th>Used</th>
+                <th>Balance</th>
+                <th>Unit</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card summary">
+        <h2>Summary</h2>
+        <p><strong>Total Expense:</strong> <span id="totalExpense">0.00</span></p>
+        <p><strong>Total Purchased:</strong> <span id="totalPurchased">0</span></p>
+        <p><strong>Total Used:</strong> <span id="totalUsed">0</span></p>
+        <p><strong>Total Remaining:</strong> <span id="totalRemaining">0</span></p>
+      </section>
+
+      <section class="actions card">
+        <h2>Export / Print</h2>
+        <div class="buttons">
+          <button id="downloadPdfBtn">Generate PDF</button>
+          <button id="printBtn">Print Report</button>
+          <button id="clearAllBtn" class="danger">Clear All Data</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
