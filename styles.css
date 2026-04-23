@@ -1,5 +1,5 @@
 :root {
-  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-family: "Noto Sans Gujarati", "Shruti", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
   color: #222;
   background: #f3f5f9;
 }
@@ -17,6 +17,14 @@ header {
   color: #fff;
   padding: 1.25rem 1rem;
   text-align: center;
+}
+
+.company-logo {
+  width: min(90vw, 360px);
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
 }
 
 main {

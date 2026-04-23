@@ -38,8 +38,8 @@ function renderExpenses() {
       <td>${item.date}</td>
       <td>${item.category}</td>
       <td>${item.description}</td>
-      <td>${formatNumber(item.amount)}</td>
-      <td><button class="inline-delete" data-expense-index="${index}">Delete</button></td>
+      <td>₹${formatNumber(item.amount)}</td>
+      <td><button class="inline-delete" data-expense-index="${index}">કાઢી નાખો</button></td>
     `;
     expenseTableBody.appendChild(row);
   });
@@ -57,7 +57,7 @@ function renderMaterials() {
       <td>${formatNumber(item.used)}</td>
       <td>${formatNumber(balance)}</td>
       <td>${item.unit}</td>
-      <td><button class="inline-delete" data-material-index="${index}">Delete</button></td>
+      <td><button class="inline-delete" data-material-index="${index}">કાઢી નાખો</button></td>
     `;
     materialTableBody.appendChild(row);
   });
@@ -87,7 +87,7 @@ function addExpense() {
   const amount = Number(document.getElementById("expenseAmount").value);
 
   if (!date || !category || !description || Number.isNaN(amount) || amount <= 0) {
-    alert("Please fill all expense fields correctly.");
+    alert("મહેરબાની કરીને ખર્ચના બધા ફિલ્ડ સાચા રીતે भरो.");
     return;
   }
 
@@ -108,7 +108,7 @@ function addMaterial() {
   const unit = document.getElementById("materialUnit").value.trim();
 
   if (!date || !name || !unit || Number.isNaN(purchased) || Number.isNaN(used) || purchased < 0 || used < 0) {
-    alert("Please fill material fields correctly.");
+    alert("મહેરબાની કરીને સામગ્રીના બધા ફિલ્ડ સાચા રીતે भरो.");
     return;
   }
 
@@ -125,7 +125,7 @@ function addMaterial() {
 function generatePdf() {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
-  const projectName = document.getElementById("projectName").value.trim() || "Unnamed Project";
+  const projectName = document.getElementById("projectName").value.trim() || "નામ વિનાનું પ્રોજેક્ટ";
   const location = document.getElementById("projectLocation").value.trim() || "N/A";
 
   doc.setFontSize(16);
@@ -136,7 +136,7 @@ function generatePdf() {
 
   doc.autoTable({
     startY: 36,
-    head: [["Date", "Category", "Description", "Amount"]],
+    head: [["Date", "Category", "Description", "Amount (INR)"]],
     body: appState.expenses.map((e) => [e.date, e.category, e.description, formatNumber(e.amount)]),
   });
 
@@ -154,7 +154,7 @@ function generatePdf() {
   const usedSum = appState.materials.reduce((sum, item) => sum + Number(item.used || 0), 0);
   const remaining = purchasedSum - usedSum;
 
-  doc.text(`Total Expense: ${formatNumber(expenseSum)}`, 14, doc.lastAutoTable.finalY + 15);
+  doc.text(`Total Expense: INR ${formatNumber(expenseSum)}`, 14, doc.lastAutoTable.finalY + 15);
   doc.text(`Total Purchased: ${formatNumber(purchasedSum)}`, 14, doc.lastAutoTable.finalY + 21);
   doc.text(`Total Used: ${formatNumber(usedSum)}`, 14, doc.lastAutoTable.finalY + 27);
   doc.text(`Total Remaining: ${formatNumber(remaining)}`, 14, doc.lastAutoTable.finalY + 33);
@@ -163,7 +163,7 @@ function generatePdf() {
 }
 
 function clearAll() {
-  if (!confirm("Are you sure you want to clear all saved records?")) return;
+  if (!confirm("શું તમે ખરેખર બધી માહિતી સાફ કરવા માંગો છો?")) return;
   appState.expenses = [];
   appState.materials = [];
   save();

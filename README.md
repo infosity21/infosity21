@@ -1,17 +1,21 @@
-# Construction Site Expense Manager
+# બાંધકામ સાઇટ ખર્ચ મેનેજર
 
-A simple web app to manage construction site spending and material flow:
+આ વેબ એપથી તમે સરળતાથી બાંધકામ સાઇટનો ખર્ચ અને સામગ્રીનો હિસાબ રાખી શકો છો:
 
-- Track where your money goes (expenses by date/category/description).
-- Track material purchase quantity and usage quantity.
-- View running totals and balance.
-- Generate downloadable PDF report.
-- Print the full report from browser.
+- પૈસા ક્યાં ખર્ચાયા તેનો ખર્ચ રેકોર્ડ.
+- કેટલી સામગ્રી ખરીદી અને કેટલી ઉપયોગ થઈ તેનો હિસાબ.
+- કુલ ખર્ચ, કુલ ખરીદી, કુલ ઉપયોગ અને બાકી જથ્થો સારાંશમાં.
+- PDF રિપોર્ટ ડાઉનલોડ.
+- સીધો બ્રાઉઝર પ્રિન્ટ.
 
-## Run
+## કેવી રીતે ચલાવવું
 
-Open `index.html` in any modern browser.
+`index.html` ને કોઈપણ આધુનિક બ્રાઉઝરમાં ખોલો.
 
-## Data storage
+## ડેટા સ્ટોરેજ
 
-Data is stored in browser `localStorage` on your device.
+તમારો ડેટા તમારા બ્રાઉઝરના `localStorage` માં સેવ થાય છે.
+
+## લોગો
+
+હેડરમાં `assets/logo.svg` તરીકે કંપની લોગો જોડવામાં આવ્યો છે.

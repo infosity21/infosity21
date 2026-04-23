@@ -1,95 +1,96 @@
 <!doctype html>
-<html lang="en">
+<html lang="gu">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Construction Site Expense Manager</title>
+    <title>બાંધકામ સાઇટ ખર્ચ મેનેજર</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
   </head>
   <body>
     <header>
-      <h1>Construction Site Expense Manager</h1>
-      <p>Track where money goes, what materials you bought, and how materials were used.</p>
+      <img class="company-logo" src="assets/logo.svg" alt="Balaji Complex Logo" />
+      <h1>બાંધકામ સાઇટ ખર્ચ મેનેજર</h1>
+      <p>પૈસા ક્યાં ખર્ચાયા, કેટલું સામગ્રી ખરીદ્યું અને કેવી રીતે ઉપયોગ થયું તેનો હિસાબ રાખો.</p>
     </header>
 
     <main>
       <section class="card">
-        <h2>Project Details</h2>
+        <h2>પ્રોજેક્ટ માહિતી</h2>
         <div class="grid two">
           <label>
-            Project Name
-            <input id="projectName" type="text" placeholder="Example: House Build - Plot 12" />
+            પ્રોજેક્ટ નામ
+            <input id="projectName" type="text" placeholder="ઉદાહરણ: બાલાજી કોમ્પ્લેક્સ ફેઝ 1" />
           </label>
           <label>
-            Site Location
-            <input id="projectLocation" type="text" placeholder="Example: Dallas, TX" />
+            સાઇટનું સ્થળ
+            <input id="projectLocation" type="text" placeholder="ઉદાહરણ: અમદાવાદ" />
           </label>
         </div>
       </section>
 
       <section class="card">
-        <h2>Add Expense</h2>
+        <h2>ખર્ચ ઉમેરો</h2>
         <div class="grid four">
           <label>
-            Date
+            તારીખ
             <input id="expenseDate" type="date" />
           </label>
           <label>
-            Category
-            <input id="expenseCategory" type="text" placeholder="Labor, Transport, Machinery..." />
+            કેટેગરી
+            <input id="expenseCategory" type="text" placeholder="મજૂરી, ટ્રાન્સપોર્ટ, મશીનરી" />
           </label>
           <label>
-            Description
-            <input id="expenseDescription" type="text" placeholder="Daily worker payment" />
+            વિગત
+            <input id="expenseDescription" type="text" placeholder="મજૂરોને દૈનિક ચુકવણી" />
           </label>
           <label>
-            Amount
+            રકમ (₹)
             <input id="expenseAmount" type="number" min="0" step="0.01" placeholder="0.00" />
           </label>
         </div>
-        <button id="addExpenseBtn">Add Expense</button>
+        <button id="addExpenseBtn">ખર્ચ ઉમેરો</button>
       </section>
 
       <section class="card">
-        <h2>Add Material Purchase / Usage</h2>
+        <h2>સામગ્રી ખરીદી / ઉપયોગ ઉમેરો</h2>
         <div class="grid five">
           <label>
-            Date
+            તારીખ
             <input id="materialDate" type="date" />
           </label>
           <label>
-            Material Name
-            <input id="materialName" type="text" placeholder="Cement, Steel, Sand..." />
+            સામગ્રી નામ
+            <input id="materialName" type="text" placeholder="સિમેન્ટ, સ્ટીલ, રેતી" />
           </label>
           <label>
-            Purchased Qty
+            ખરીદેલ જથ્થો
             <input id="materialPurchased" type="number" min="0" step="0.01" placeholder="0" />
           </label>
           <label>
-            Used Qty
+            ઉપયોગ થયેલ જથ્થો
             <input id="materialUsed" type="number" min="0" step="0.01" placeholder="0" />
           </label>
           <label>
-            Unit
-            <input id="materialUnit" type="text" placeholder="bags, kg, tons" />
+            એકમ
+            <input id="materialUnit" type="text" placeholder="થેલા, કિલો, ટન" />
           </label>
         </div>
-        <button id="addMaterialBtn">Add Material Entry</button>
+        <button id="addMaterialBtn">સામગ્રી એન્ટ્રી ઉમેરો</button>
       </section>
 
       <section class="card">
-        <h2>Expense Ledger</h2>
+        <h2>ખર્ચ લેજર</h2>
         <div class="table-wrap">
           <table id="expenseTable">
             <thead>
               <tr>
-                <th>Date</th>
-                <th>Category</th>
-                <th>Description</th>
-                <th>Amount</th>
-                <th>Action</th>
+                <th>તારીખ</th>
+                <th>કેટેગરી</th>
+                <th>વિગત</th>
+                <th>રકમ (₹)</th>
+                <th>ક્રિયા</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -98,18 +99,18 @@
       </section>
 
       <section class="card">
-        <h2>Material Ledger</h2>
+        <h2>સામગ્રી લેજર</h2>
         <div class="table-wrap">
           <table id="materialTable">
             <thead>
               <tr>
-                <th>Date</th>
-                <th>Material</th>
-                <th>Purchased</th>
-                <th>Used</th>
-                <th>Balance</th>
-                <th>Unit</th>
-                <th>Action</th>
+                <th>તારીખ</th>
+                <th>સામગ્રી</th>
+                <th>ખરીદી</th>
+                <th>ઉપયોગ</th>
+                <th>બેલેન્સ</th>
+                <th>એકમ</th>
+                <th>ક્રિયા</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -118,19 +119,19 @@
       </section>
 
       <section class="card summary">
-        <h2>Summary</h2>
-        <p><strong>Total Expense:</strong> <span id="totalExpense">0.00</span></p>
-        <p><strong>Total Purchased:</strong> <span id="totalPurchased">0</span></p>
-        <p><strong>Total Used:</strong> <span id="totalUsed">0</span></p>
-        <p><strong>Total Remaining:</strong> <span id="totalRemaining">0</span></p>
+        <h2>સારાંશ</h2>
+        <p><strong>કુલ ખર્ચ:</strong> ₹<span id="totalExpense">0.00</span></p>
+        <p><strong>કુલ ખરીદી:</strong> <span id="totalPurchased">0</span></p>
+        <p><strong>કુલ ઉપયોગ:</strong> <span id="totalUsed">0</span></p>
+        <p><strong>કુલ બાકી:</strong> <span id="totalRemaining">0</span></p>
       </section>
 
       <section class="actions card">
-        <h2>Export / Print</h2>
+        <h2>એક્સપોર્ટ / પ્રિન્ટ</h2>
         <div class="buttons">
-          <button id="downloadPdfBtn">Generate PDF</button>
-          <button id="printBtn">Print Report</button>
-          <button id="clearAllBtn" class="danger">Clear All Data</button>
+          <button id="downloadPdfBtn">PDF બનાવો</button>
+          <button id="printBtn">પ્રિન્ટ કરો</button>
+          <button id="clearAllBtn" class="danger">બધી માહિતી સાફ કરો</button>
         </div>
       </section>
     </main>
